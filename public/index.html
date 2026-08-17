@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STAYFIX | Residence Issue Desk</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="layout">
+
+    <aside class="rail">
+      <div class="mark">
+        <div class="mark-symbol">S</div>
+        <div>
+          <b>STAYFIX</b>
+          <small>Residence Issue Desk</small>
+        </div>
+      </div>
+
+      <div class="rail-caption">WORKSPACE</div>
+
+      <button class="nav active" data-page="home">⌂ <span>Overview</span></button>
+      <button class="nav" data-page="tickets">▤ <span>Issue Desk</span></button>
+      <button class="nav" data-page="new">＋ <span>Report Issue</span></button>
+
+      <div class="rail-tip">
+        <strong>Need help?</strong>
+        <p>Register a maintenance issue and track it until closure.</p>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="header">
+        <div>
+          <div class="crumb">STAYFIX / RESIDENCE OPERATIONS</div>
+          <h1 id="title">Overview</h1>
+        </div>
+        <button class="accent" id="newBtn">+ Report issue</button>
+      </header>
+
+      <div id="toast" class="toast hidden"></div>
+
+      <section id="home" class="page active">
+        <div class="welcome">
+          <div>
+            <span class="mini">SMART RESIDENCE MANAGEMENT</span>
+            <h2>Every issue deserves<br>a clear next step.</h2>
+            <p>STAYFIX helps residents report problems and gives management a simple way to monitor, assign and close them.</p>
+            <button class="accent" id="welcomeBtn">Register an issue</button>
+          </div>
+          <div class="orbit">
+            <div class="orbit-center">✓</div>
+            <span>WATER</span>
+            <span>POWER</span>
+            <span>NET</span>
+            <span>CARE</span>
+          </div>
+        </div>
+
+        <div class="metrics">
+          <article><small>OPEN ISSUES</small><strong id="mTotal">0</strong><em>All active & closed</em></article>
+          <article><small>NEW</small><strong id="mNew">0</strong><em>Needs attention</em></article>
+          <article><small>WORKING</small><strong id="mWorking">0</strong><em>Being handled</em></article>
+          <article><small>CRITICAL</small><strong id="mCritical">0</strong><em>Priority alerts</em></article>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head">
+              <div><h3>Latest activity</h3><p>Most recently registered residence issues.</p></div>
+              <button class="link" id="allBtn">Open desk →</button>
+            </div>
+            <div id="latest"></div>
+          </div>
+
+          <div class="card pulse-card">
+            <div class="pulse-icon">◎</div>
+            <h3>Resolution flow</h3>
+            <p>New → Working → Waiting → Closed</p>
+            <div class="flow">
+              <span>Report</span><i>→</i><span>Assign</span><i>→</i><span>Resolve</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tickets" class="page">
+        <div class="card">
+          <div class="card-head">
+            <div><h3>Issue Desk</h3><p>Find and manage resident complaints.</p></div>
+            <select id="sort"><option value="latest">Latest first</option><option value="priority">Priority first</option></select>
+          </div>
+
+          <div class="filters">
+            <input id="search" placeholder="Search ticket, resident, room...">
+            <select id="category"><option value="">All categories</option><option>Water</option><option>Electrical</option><option>Plumbing</option><option>Internet</option><option>Housekeeping</option><option>Maintenance</option><option>Security</option><option>Other</option></select>
+            <select id="priority"><option value="">All priority</option><option>Critical</option><option>Medium</option><option>Low</option></select>
+            <select id="status"><option value="">All status</option><option>New</option><option>Working</option><option>Waiting</option><option>Closed</option></select>
+          </div>
+
+          <div id="ticketList"></div>
+        </div>
+      </section>
+
+      <section id="new" class="page">
+        <div class="form-card">
+          <div class="form-head">
+            <span class="form-badge">01</span>
+            <div><h3>Register a residence issue</h3><p>Give the maintenance team enough information to act quickly.</p></div>
+          </div>
+
+          <form id="ticketForm">
+            <div class="grid">
+              <label>Resident name<input name="resident" required placeholder="Full name"></label>
+              <label>Room / flat<input name="room" required placeholder="e.g. C-204"></label>
+              <label>Category<select name="category" required><option value="">Choose one</option><option>Water</option><option>Electrical</option><option>Plumbing</option><option>Internet</option><option>Housekeeping</option><option>Maintenance</option><option>Security</option><option>Other</option></select></label>
+              <label>Priority<select name="priority" required><option value="">Choose priority</option><option>Critical</option><option>Medium</option><option>Low</option></select></label>
+            </div>
+
+            <label>What is the problem?<textarea name="description" minlength="10" required placeholder="Explain what happened, where it happened and when you noticed it."></textarea></label>
+
+            <div class="tip">Tip: A clear description helps the maintenance team resolve the issue faster.</div>
+
+            <div class="actions"><button class="muted" type="reset">Clear</button><button class="accent" type="submit">Create ticket</button></div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-box">
+      <button class="x" id="close">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
